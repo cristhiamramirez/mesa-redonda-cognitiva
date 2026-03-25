@@ -1,0 +1,18 @@
+version: '3.8'
+
+services:
+  mesa_redonda:
+    build: .
+    container_name: mesa_redonda_app
+    ports:
+      - "8501:8501"
+    env_file:
+      - .env
+    volumes:
+      # Volumen persistente: Guarda la configuración, memorias y actas en tu disco duro físico
+      - ./data:/app/data
+      # Volumen de Hot-Reload: Mapea tu código fuente local al contenedor. 
+      # Si cambias el código en tu VS Code, Streamlit se actualizará sin tener que reiniciar Docker.
+      - .:/app
+    environment:
+      - PYTHONUNBUFFERED=1

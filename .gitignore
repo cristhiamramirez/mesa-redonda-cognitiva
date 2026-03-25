@@ -1,0 +1,14 @@
+# Entornos virtuales y caché
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Variables de entorno (¡SEGURIDAD!)
+.env
+
+# Bases de datos y archivos locales generados
+data/
+chroma_db/
+*.db
+*.sqlite3
